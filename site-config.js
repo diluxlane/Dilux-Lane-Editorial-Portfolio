@@ -1,8 +1,9 @@
 // Public contact settings. Do not put credentials or private calendar data here.
 window.SITE_CONFIG = Object.freeze({
-  primaryEmail: 'gireeshuiux@gmail.com',
+  primaryEmail: 'dilux@zyberlane.com',
   personalEmail: '',
   businessEmail: '',
-  linkedinUrl: 'https://www.linkedin.com/in/gireesh-kumar-reddy-kolli-/',
-  instagramUrl: 'https://www.instagram.com/itsgireeshreddy/',
+  linkedinUrl: '',
+  instagramUrl: 'https://www.instagram.com/dilux.ln/',
+  whatsappNumber: '94755221163',
 });

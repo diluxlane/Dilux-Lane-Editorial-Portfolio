@@ -415,3 +415,10 @@ body.dialog-open{position:fixed;top:var(--dialog-scroll);left:0;right:0;overflow
  .call-success h3{font-size:1.8rem}
 }
 @media(max-width:360px){.hero-name{min-height:310px}.hero-name h1{font-size:2.7rem}.hero-copy h2{font-size:1.9rem}.dialog-content{padding-left:20px;padding-right:20px}}
+
+/* REF-043 adaptation: contextual site-information control and draft-ready state */
+.site-info-button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0}
+.site-info-button:hover{color:var(--accent)}
+.site-info-text{margin-top:16px;color:var(--muted);font-size:.94rem;line-height:1.7}
+.call-success .button{margin-top:14px}
+.call-success .booking-footnote{margin-top:14px}

@@ -1,32 +1,42 @@
-# Gireesh portfolio
+# Dilux Lane — Editorial Portfolio (REF-043)
 
-Orange-and-black portfolio for Gireesh, UX/UI Product Designer in France. The existing portrait, entrance animation, contact section, and capabilities are preserved. The hero is smaller and quieter, followed by a short About Me section.
+An authorized editorial personal portfolio adaptation for Dilux Lane, preserving the original cinematic design, native animations, responsive architecture and interactive experience.
 
-## Local development and Vercel
+**Live:** https://dilux-lane-editorial-portfolio-zyberlane.vercel.app
 
-Run `npm ci` to install dependencies, `npm run dev` for the local preview, `npm test` for the enquiry endpoint checks, and `npm run build` to generate `public/`. Vercel runs the build and deploys `api/book-call.js` as a Node.js function. Only the frontend assets are copied to `public/`. The country selector and national number formatting use [libphonenumber-js](https://github.com/catamphetamine/libphonenumber-js); the browser bundle is served locally without external requests. France (+33) is selected initially.
+## Source and credit
 
-## Contact and social profiles
+- Original design and source: [gireeshkumarreddy/REDDY](https://github.com/gireeshkumarreddy/REDDY), pinned at commit `4bd0aed55773cf5a82ea99e39c8672132452917d` (`main`). Original live reference: https://gireeshuiux.vercel.app
+- Adapted by Zyberlane. Inspired by Gireesh Kumar Reddy. Reused with the creator's permission; the original history and authorship are preserved in this repository's git history.
+- This is an independent Dilux Lane concept project, not a commercial product.
 
-Contact email: `gireeshuiux@gmail.com`. Public settings are in `site-config.js`. Add the owner's exact `linkedinUrl` and `instagramUrl` to enable the subtle hero links. They are visibly disabled until configured; no guessed profile destinations are used.
+## Approved adaptation scope
 
-## Enquiry delivery — owner setup required
+- Identity: Gireesh/REDDY → Dilux Lane (hero `DILUX`, wordmark `d.`, favicon `D`), descriptor "AI-Native Builder & Explorer", biography adjusted (AI-native builder and explorer from Sri Lanka). Original tagline "Thoughtful design. Lasting impact." retained.
+- Portrait: the single approved replacement is `assets/portrait.webp` (owner's own published photo, reframed to the original 3:2 composition, EXIF stripped). The original portrait remains only in git history.
+- Contact: owner-approved public channels only — `dilux@zyberlane.com`, Instagram [@dilux.ln](https://www.instagram.com/dilux.ln/), WhatsApp draft to the owner's number. Original creator's email, phone, calendar and social destinations removed.
+- Booking (frontend-only demonstration): the enquiry dialog keeps the original layout and validation, then opens a ready-to-send WhatsApp or email draft in the visitor's own apps. Nothing is sent, stored, persisted or booked by this site. The original FormSubmit serverless endpoint (`api/book-call.js`) was removed from the deployable tree; it remains in git history for reference. The local preview answers `/api/book-call` with a side-effect-free `BOOKING_DEMO_ONLY` response.
+- Everything else — hierarchy, spacing, tokens, typography (Manrope / DM Sans), motion (requestAnimationFrame intro, IntersectionObserver reveals, reading progress, sticky nav, reduced-motion), rounded UI and routes — is preserved from the pinned source.
 
-Only the header and mobile navigation Book a Call CTAs open the enquiry dialog. The orange Book an appointment CTAs and the closing project link open a `mailto:` draft to `gireeshuiux@gmail.com` with the subject “Project appointment request” and a prefilled request for Google Meet availability. Visitors send that draft through their own configured email application; clicking the link does not send an email automatically or reserve a meeting. It asks for name, email, phone, and optional project details. The client and server validate email, phone, and field lengths. Invalid and failed submissions keep the entered details. A success message appears only after the server receives a positive provider acknowledgement.
+## Setup, build and test
 
-**Email delivery is currently disabled.** Automatic approval review blocked the live test because using FormSubmit as an intermediary had not been explicitly approved. Do not claim inbox delivery has been verified.
+```sh
+npm ci        # Node.js 22.x, installs libphonenumber-js 1.13.13
+npm test      # validation and enquiry-draft unit tests
+npm run build # copies frontend assets into public/
+npm run dev   # build + local preview server
+```
 
-To activate delivery:
+## Deployment (Vercel)
 
-1. Obtain the owner's approval to pass the submitted name, email, phone, and project details through FormSubmit to `gireeshuiux@gmail.com`.
-2. Set `ENQUIRY_DELIVERY_ENABLED=true` in the Vercel project's server environment and redeploy.
-3. Submit one clearly labelled test enquiry. FormSubmit requires the owner to click the activation link sent to their inbox before it sends enquiries.
-4. Submit another test and confirm the email arrived with all four fields. An API acknowledgement alone is not proof of inbox delivery.
+Framework **Other/null** · install `npm ci` · build `node scripts/build.js` · output `public`. No serverless functions, no environment variables, no backend credentials. Deployed from `main`; production alias `dilux-lane-editorial-portfolio-zyberlane.vercel.app`.
 
-Until enabled, the endpoint returns an honest setup error without sending data to a third party. Activation-required provider responses are also errors, never success. The dialog includes a direct email alternative.
+## Privacy
 
-The recipient is fixed on the server. No credentials or visitor details are stored in the repository. The endpoint includes a honeypot, same-origin checks, request size limits, and a best-effort in-memory throttle and retry cache. These reset across serverless instances; stronger distributed spam protection can be added if traffic requires it. FormSubmit may retain submissions for 30 days under its service policy.
+No analytics, no tracking, no form transmission, no localStorage of field values, no cookies. The country selector and number formatting use [libphonenumber-js](https://github.com/catamphetamine/libphonenumber-js) served locally (licence shipped in `public/assets/`). Sri Lanka (+94) is selected initially.
 
-This is a call enquiry, not an automatic calendar reservation. Gireesh confirms the time and shares the Google Meet link by email.
+## Known limitations
 
-Provider reference: https://formsubmit.co/documentation
+- Booking is a demonstration: no meeting is reserved until the owner confirms from his own apps.
+- The LinkedIn hero link stays visibly disabled until an approved public profile URL is configured in `site-config.js`.
+- The replacement portrait was supplied by the owner on Dec 9 and matches the original's exact 1536×1024 dimensions, orange-lit treatment and right-of-center framing.

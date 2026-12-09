@@ -3,8 +3,5 @@
   "framework": null,
   "buildCommand": "node scripts/build.js",
   "installCommand": "npm ci",
-  "outputDirectory": "public",
-  "functions": {
-    "api/book-call.js": { "maxDuration": 30 }
-  }
+  "outputDirectory": "public"
 }

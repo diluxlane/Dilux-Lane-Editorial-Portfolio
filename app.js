@@ -6,7 +6,7 @@
     try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password && domains.some((domain) => url.hostname === domain || url.hostname.endsWith('.' + domain)) ? url : null; } catch { return null; }
   };
   document.getElementById('year').textContent = new Date().getFullYear();
-  const primaryEmail = safeEmail(config.primaryEmail) || 'gireeshuiux@gmail.com';
+  const primaryEmail = safeEmail(config.primaryEmail) || 'dilux@zyberlane.com';
   const personalEmail = safeEmail(config.personalEmail);
   const businessEmail = safeEmail(config.businessEmail);
   for (const [type, email] of Object.entries({ primary: primaryEmail, personal: personalEmail, business: businessEmail })) {
@@ -37,4 +37,10 @@
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !menu.hidden) { setMenu(false); menuButton.focus(); } });
   document.addEventListener('click', (event) => { if (!menu.hidden && !event.target.closest('.header')) setMenu(false); });
   matchMedia('(min-width: 721px)').addEventListener('change', (event) => { if (event.matches) setMenu(false); });
+  const infoDialog = document.getElementById('site-info');
+  if (infoDialog) {
+    document.querySelectorAll('[data-info-open]').forEach((button) => button.addEventListener('click', () => infoDialog.showModal()));
+    infoDialog.querySelectorAll('[data-info-close]').forEach((button) => button.addEventListener('click', () => infoDialog.close()));
+    infoDialog.addEventListener('click', (event) => { if (event.target === infoDialog) infoDialog.close(); });
+  }
 })();
