@@ -8,7 +8,7 @@ An editorial personal portfolio website recreated and adapted by Zyberlane, pres
 
 - Original design and source: [gireeshkumarreddy/REDDY](https://github.com/gireeshkumarreddy/REDDY), pinned at commit `4bd0aed55773cf5a82ea99e39c8672132452917d` (`main`). Original live reference: https://gireeshuiux.vercel.app
 - Adapted by Zyberlane. Inspired by Gireesh Kumar Reddy. Reused with the creator's permission; the original history and authorship are preserved in this repository's git history.
-- This is an independent personal portfolio project, not a commercial product.
+- This is an independent Dilux Lane concept project, not a commercial product.
 
 ## Approved adaptation scope
 
