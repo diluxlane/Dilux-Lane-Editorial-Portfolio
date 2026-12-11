@@ -1,11 +1,11 @@
 # Dilux Lane — Editorial Portfolio (REF-043)
 
-An authorized editorial personal portfolio adaptation for Dilux Lane, preserving the original cinematic design, native animations, responsive architecture and interactive experience.
+An editorial personal portfolio for Dilux Lane, preserving the original cinematic design, native animations, responsive architecture and interactive experience.
 
 ## Source and credit
 
 - Original design and source: [gireeshkumarreddy/REDDY](https://github.com/gireeshkumarreddy/REDDY), pinned at commit `4bd0aed55773cf5a82ea99e39c8672132452917d` (`main`). Original live reference: https://gireeshuiux.vercel.app
-- Presented by Zyberlane. Inspired by Gireesh Kumar Reddy. Reused with the creator's permission; the original history and authorship are preserved in this repository's git history.
+- Presented by Zyberlane. Inspired by Gireesh Kumar Reddy; the original history and authorship are preserved in this repository's git history.
 - Independent personal portfolio, not a commercial product. The site credits Zyberlane as the presenter and names the original creator once as inspiration; no link to the original source appears on the site.
 
 ## Approved adaptation scope
