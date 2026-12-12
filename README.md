@@ -27,7 +27,9 @@ npm run dev   # build + local preview server
 
 ## Deployment (Vercel)
 
-Framework **Other/null** · install `npm ci` · build `node scripts/build.js` · output `public`. No serverless functions, no environment variables, no backend credentials. Deployed from `main`; production alias `dilux-lane-editorial-portfolio-zyberlane.vercel.app` (deploy pending: the account's daily deployment cap).
+Framework **Other/null** · install `npm ci` · build `node scripts/build.js` · output `public`. No serverless functions, no environment variables, no backend credentials. Deployed from `main`; production alias `dilux-lane-editorial-portfolio-zyberlane.vercel.app`.
+
+Live: https://dilux-lane-editorial-portfolio-zyberlane.vercel.app
 
 ## Footer, credits and privacy
 
