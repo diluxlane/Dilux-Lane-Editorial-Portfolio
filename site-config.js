@@ -5,5 +5,5 @@ window.SITE_CONFIG = Object.freeze({
   businessEmail: '',
   linkedinUrl: '',
   instagramUrl: 'https://www.instagram.com/dilux.ln/',
-  whatsappNumber: '94755221163',
+  whatsappNumber: '94711524659',
 });
