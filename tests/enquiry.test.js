@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { validate } = require('../validation.js');
 const draft = require('../enquiry-draft.js');
 const valid = { name: 'Élodie Martin', email: 'elodie@example.com', phone: '+33 (0)6 12 34 56 78', message: 'A product website.' };
-const config = { primaryEmail: 'dilux@zyberlane.com', whatsappNumber: '+94 75 522 1163' };
+const config = { primaryEmail: 'dilux@zyberlane.com', whatsappNumber: '94711524659' };
 
 test('accepts international details and rejects malformed email and phone numbers', () => {
   for (const phone of ['+33 (0)6 12 34 56 78', '+91 98765 43210', '+1 202-555-0147', '0612345678']) assert.equal(validate({ ...valid, phone, message: '' }).valid, true);
@@ -20,7 +20,7 @@ test('country selection formats national numbers and avoids duplicated calling c
     ['IN', '98765 43210', '+919876543210'],
     ['US', '(202) 555-0147', '+12025550147'],
     ['IT', '02 36618 300', '+390236618300'],
-    ['LK', '075 522 1163', '+94755221163'],
+    ['LK', '077 123 4567', '+94771234567'],
   ];
   for (const [country, phone, expected] of cases) {
     const result = validate({ ...valid, country, phone });
@@ -32,20 +32,33 @@ test('country selection formats national numbers and avoids duplicated calling c
   }
 });
 
-test('draft builder targets only the configured inbox and WhatsApp number', () => {
-  const { data } = validate({ ...valid, country: 'LK', phone: '075 522 1163' });
+test('draft builder targets the business inbox and the studio number only', () => {
+  const { data } = validate({ ...valid, country: 'LK', phone: '077 123 4567' });
   const result = draft.build(data, config);
   assert.ok(result.mailtoUrl.startsWith('mailto:dilux@zyberlane.com?subject='));
-  assert.ok(result.whatsappUrl.startsWith('https://wa.me/94755221163?text='));
+  assert.ok(result.whatsappUrl.startsWith('https://wa.me/94711524659?text='));
   const body = decodeURIComponent(result.mailtoUrl.split('&body=')[1]);
-  for (const value of ['Élodie Martin', 'elodie@example.com', '+94755221163', 'A product website.']) assert.ok(body.includes(value), `draft body includes ${value}`);
+  for (const value of ['Élodie Martin', 'elodie@example.com', '+94771234567', 'A product website.']) assert.ok(body.includes(value), `draft body includes ${value}`);
   assert.equal(body.includes('gireesh'), false);
-  assert.ok(decodeURIComponent(result.whatsappUrl.split('?text=')[1]).includes('Hi Dilux,'));
+  assert.equal(result.whatsappUrl.includes('\n'), false);
 });
 
 test('draft builder omits an empty project message and encodes newlines safely', () => {
   const result = draft.build({ name: 'A', email: 'a@b.co', phone: '+94711234567', message: '' }, config);
   assert.equal(result.body.includes('Project:'), false);
-  assert.equal(result.whatsappUrl.includes('\n'), false);
+  assert.equal(result.mailtoUrl.includes('wa.me'), false);
   assert.equal(result.mailtoUrl.includes('\n'), false);
+});
+
+test('no phone number other than the studio number is shipped', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+  const files = ['site-config.js', 'index.html', 'app.js', 'booking.js', 'enquiry-draft.js', 'validation.js', 'interactions.js'];
+  for (const file of files) {
+    const text = fs.readFileSync(path.join(root, file), 'utf8');
+    for (const found of text.match(/94\d{9}/g) || []) {
+      assert.equal(found, '94711524659', file + ' ships an unexpected phone number');
+    }
+  }
 });
